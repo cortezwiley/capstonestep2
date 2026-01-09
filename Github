@@ -1,0 +1,220 @@
+# Capstone Step 2 – Project Proposal  
+## Project: VIP Shoots (Multi-City Photography Booking Platform)
+
+---
+
+## Stack
+
+### Frontend
+- React (Vite)
+- React Router
+- CSS (or light utility styling)
+
+### Backend
+- Node.js
+- Express
+
+### Database
+- PostgreSQL
+- node-postgres (`pg`)
+
+### Authentication
+- JWT-based authentication (login/signup)
+- Role-based access (client / photographer / admin)
+
+### Deployment (Simple)
+- Frontend: Vercel (or similar)
+- Backend + Database: Render or Railway (hosted PostgreSQL)
+
+> Optional tools like TypeScript, Prisma, or Tailwind may be added later if time allows, but the core build will use the stack above.
+
+---
+
+## Focus
+
+This project is an **evenly focused full-stack application**.
+
+- Frontend focuses on city-based discovery and booking flow.
+- Backend focuses on authentication, availability scheduling, and booking logic to prevent double-booking.
+
+---
+
+## Type
+
+A **responsive web application** that works on both desktop and mobile browsers.  
+No native mobile app is planned for the capstone scope.
+
+---
+
+## Goal
+
+VIP Shoots allows users to **discover and book photographers by city**.
+
+Initial launch includes:
+- 3 cities: Tampa, Miami, Rio de Janeiro
+- 3 photographers (one per city)
+
+The platform provides one place to:
+- Browse photographers in a city
+- View pricing, portfolio, and specialties
+- Book a date and time
+- Manage bookings for clients and photographers
+
+---
+
+## Users (Demographic)
+
+### Primary Users
+- Tourists
+- Travelers
+- Couples
+- Models
+- Content creators and influencers
+
+### Secondary Users
+- Photographers looking for a simple booking system
+
+**Age range:** ~18–40  
+**Behavior:** mobile-first, visual decision-making, social-media oriented
+
+---
+
+## Data
+
+### Data Used
+- Users (clients / photographers / admin)
+- Photographer profiles (bio, city, specialties, pricing, portfolio links)
+- Cities (Tampa, Miami, Rio)
+- Availability time slots
+- Bookings (date, time, status)
+
+### Data Collection
+- Photographer and city data is seeded by admin
+- Users create accounts and bookings through forms
+- All data is stored in a custom backend database
+
+No third-party API is required for the MVP.
+
+---
+
+## Project Approach
+
+### Database Schema (Initial Draft)
+
+#### users
+- id (PK)
+- name
+- email (unique)
+- password_hash
+- role (client | photographer | admin)
+- created_at
+
+#### cities
+- id (PK)
+- name
+- country
+
+#### photographers
+- id (PK)
+- user_id (FK → users.id)
+- city_id (FK → cities.id)
+- bio
+- price_per_session
+- specialties
+- portfolio_url
+
+#### availability
+- id (PK)
+- photographer_id (FK → photographers.id)
+- date
+- time_slot
+- is_available
+
+#### bookings
+- id (PK)
+- client_id (FK → users.id)
+- photographer_id (FK → photographers.id)
+- city_id (FK → cities.id)
+- date
+- time_slot
+- status (pending | confirmed | canceled | completed)
+- created_at
+
+---
+
+## Potential API Issues / Risks
+
+- **Double booking**
+  - Plan: server checks availability before confirming a booking.
+- **Time zone differences**
+  - Plan: store date/time clearly by city and display labels.
+- **Invalid form input**
+  - Plan: backend validation and basic frontend constraints.
+
+---
+
+## Sensitive Information
+
+Sensitive data includes:
+- User emails
+- Passwords
+
+Security plan:
+- Password hashing with bcrypt
+- JWT authentication
+- Role-based access control
+
+No payment information will be stored in the MVP.
+
+---
+
+## Core Functionality
+
+### Client
+- Sign up and log in
+- Select a city
+- Browse photographers
+- View photographer profiles
+- Book a date and time
+- View booking history
+
+### Photographer
+- Log in
+- Set and manage availability
+- View upcoming bookings
+
+### Admin
+- Add, edit, or remove photographers
+- Manage city list
+
+---
+
+## User Flow
+
+1. User lands on homepage
+2. User selects a city
+3. Photographers for that city are displayed
+4. User clicks a photographer profile
+5. User selects date and time
+6. User submits booking
+7. Booking appears in user dashboard
+8. Photographer sees booking in their dashboard
+
+---
+
+## What Makes This More Than CRUD
+
+- Authentication with roles
+- Availability scheduling logic
+- Booking validation to prevent double-booking
+- City-based filtering and discovery
+
+---
+
+## Stretch Goals
+
+- Reviews and ratings
+- Stripe payments (deposit or full payment)
+- Portfolio image uploads
+- Multi-language support (English / Portuguese)
+- Map-based photographer discovery
